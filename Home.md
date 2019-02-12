@@ -355,3 +355,23 @@ Bobbin.json is de-serialized using Jackson Databind into BobbinConfiguration cla
   ]
 }
 ```
+
+#### Config explained
+
+![](https://i-t.io/Bobbin/documentation/images/Config.png)
+
+#### All configuration parameters
+
+A complete list of configuration parameters is same for Root and Destination configuration and includes:
+
+- levels - default value `"all"`
+- classes - default value `"all"`
+- dateFormat - default value `"yyyy-MM-dd"`
+- dateTimeFormat - default value `"yyyy-MM-dd HH:mm:ss:SSS"`
+- format - format of Slf4j log(message) - default value `"dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '\\n'"`
+- formatThrowable - format of Slf4j log(message, throwable) - default value `"dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '|' + new io.infinite.supplies.ast.exceptions.ExceptionUtils().stacktrace(throwable) + '\\n'"`
+- formatArg - format of Slf4j log(message, arg) - default value `"dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '|' + arg.toString() + '\\n'"`
+- formatArgs - format of Slf4j log(message, args...) - default value `"dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '|' + args.toString() + '\\n'"`
+- formatArg1Arg2 - format of Slf4j log(message, arg1, arg2) - default value `"dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '|' + arg1.toString() + ';' + arg2.toString() + '\\n'"`
+
+Destination can override any of Root parameters.
