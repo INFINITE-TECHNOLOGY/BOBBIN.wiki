@@ -358,6 +358,8 @@ Bobbin.json is de-serialized using Jackson Databind into BobbinConfiguration cla
 
 #### Config explained
 
+[Expand image](https://i-t.io/Bobbin/documentation/images/Config.png)
+
 ![](https://i-t.io/Bobbin/documentation/images/Config.png)
 
 #### All configuration parameters
