@@ -7,7 +7,7 @@ implementing an Slf4j-compatible logging library written in Groovy language.
 
 ## In short
 
-Bobbin creates multiple isolated log files with simple configuration using Groovy Scripts to compute file names and other dynamic parameter during run-time.
+Bobbin creates multiple isolated log files using a simple configuration with Groovy Scripts to compute file names and other dynamic parameter during run-time.
 
 Some of the File segregation criteria include:
 - Thread Name
