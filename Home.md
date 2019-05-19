@@ -216,6 +216,8 @@ Here is an example of message format configuration:
 
 ## Usage
 
+> ❗ Bobbin can be used in Java code as well as in Groovy code. However Groovy (2.5.4+) dependency must be present in the build.
+
 ### Import dependency
 
 Bobbin artifacts are hosted in JCenter via [Infinite Technology Maven repository](https://bintray.com/infinite-technology/m2):
@@ -227,6 +229,17 @@ Bobbin artifacts are hosted in JCenter via [Infinite Technology Maven repository
 JCenter repository is automatically available in Maven and Gradle.
 
 #### Maven
+
+If not yet present, add Groovy dependency to pom.xml:
+
+```xml
+<dependency>
+    <groupId>org.codehaus.groovy</groupId>
+    <artifactId>groovy-all</artifactId>
+    <version>2.5.4</version>
+    <type>pom</type>
+</dependency>
+```
 
 Add Bobbin dependency to pom.xml:
 
@@ -240,6 +253,12 @@ Add Bobbin dependency to pom.xml:
 ```
 
 #### Gradle
+
+If not yet present, add Groovy dependency to build.gradle:
+
+```groovy
+compile "org.codehaus.groovy:groovy-all:2.5.4"
+```
 
 Add Bobbin dependency to build.gradle:
 
