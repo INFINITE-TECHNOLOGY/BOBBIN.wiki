@@ -218,9 +218,9 @@ Here is an example of message format configuration:
 
 ### Import dependency
 
-> ❗ Bobbin can be used in Java code as well as in Groovy code. However Groovy (2.5.4+) dependency must be present in the build.
+> ❗ Bobbin can be used both in Java code as well as in Groovy code. However Groovy (2.5.4+) dependency must be present in the build for the Bobbin to function.
 
-Bobbin artifacts are hosted in JCenter via [Infinite Technology Maven repository](https://bintray.com/infinite-technology/m2):
+Bobbin is publicly available via JCenter repository:
 
 <a href='https://bintray.com/infinite-technology/m2/bobbin?source=watch' alt='Get automatic notifications about new "bobbin" versions'><img src='https://www.bintray.com/docs/images/bintray_badge_color.png'></a>
 
@@ -256,7 +256,7 @@ Add Bobbin dependency to pom.xml:
 <dependency>
   <groupId>io.infinite</groupId>
   <artifactId>bobbin</artifactId>
-  <version>2.0.0-RC1</version>
+  <version>2.0.4</version>
   <type>pom</type>
 </dependency>
 ```
@@ -280,7 +280,7 @@ compile "org.codehaus.groovy:groovy-all:2.5.4"
 Add Bobbin dependency to build.gradle:
 
 ```groovy
-compile 'io.infinite:bobbin:2.0.0-RC1'
+compile 'io.infinite:bobbin:2.0.4'
 ```
 
 ### Groovy
