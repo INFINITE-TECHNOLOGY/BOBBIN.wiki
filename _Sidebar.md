@@ -15,6 +15,7 @@
     + [Import dependency](#import-dependency)
       - [Maven](#maven)
       - [Gradle](#gradle)
+    + [Using with Spring Boot](#using-with-spring-boot)
     + [Groovy](#groovy)
     + [Slf4j](#slf4j)
     + [Standalone](#standalone)
