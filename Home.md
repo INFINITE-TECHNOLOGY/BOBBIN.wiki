@@ -226,6 +226,8 @@ Bobbin is publicly available via JCenter repository:
 
 [ ![Download](https://api.bintray.com/packages/infinite-technology/m2/bobbin/images/download.svg) ](https://bintray.com/infinite-technology/m2/bobbin/_latestVersion)
 
+> ❗ Spring Boot comes with non-transient Logback dependency - which is will cause conflicts in Slf4j binding when Bobbin is used. Therefore you need to explicitly exclude Logback from the build to use Bobbin with Spring Boot.
+
 #### Maven
 
 If not yet present, add JCenter repository:
@@ -261,6 +263,8 @@ Add Bobbin dependency to pom.xml:
 </dependency>
 ```
 
+If using with Spring Boot - you need to exclude Logback dependency explicitly in your pom.xml - please refer to Maven documentation on how to do this.
+
 #### Gradle
 
 If not yet present, add JCenter repository to build.gradle:
@@ -281,6 +285,15 @@ Add Bobbin dependency to build.gradle:
 
 ```groovy
 compile 'io.infinite:bobbin:2.0.4'
+```
+
+If using with Spring Boot, exclude Logback:
+
+```groovy
+configurations {
+    providedRuntime
+    compile.exclude(group: 'ch.qos.logback')
+}
 ```
 
 ### Groovy
