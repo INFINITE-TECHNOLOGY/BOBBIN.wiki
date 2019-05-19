@@ -257,7 +257,6 @@ Add Bobbin dependency to pom.xml:
   <groupId>io.infinite</groupId>
   <artifactId>bobbin</artifactId>
   <version>2.0.4</version>
-  <type>pom</type>
 </dependency>
 ```
 
