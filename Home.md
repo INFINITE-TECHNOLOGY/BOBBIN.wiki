@@ -8,11 +8,11 @@
 
 ## Purpose
 
-Bobbin is Slf4j-compatible logging library written in Groovy and supported both in Groovy and Java projects.
+Bobbin is `Slf4j`-compatible logging library written in `Groovy` and supported both in `Groovy` and `Java` projects.
 
 ## In short
 
-Bobbin creates multiple isolated log files using a simple JSON configuration supporting Groovy Scripts to compute file names and other dynamic parameters during run-time.
+Bobbin creates multiple isolated log files using a simple `JSON` configuration supporting `Groovy Scripts` to compute file names and other dynamic parameters during run-time.
 
 Some of the File name segregation criteria include:
 - Thread Name
@@ -23,7 +23,7 @@ Some of the File name segregation criteria include:
 - Date
 - Any other run-time parameters and their combinations
 
-Bobbin leverages the concept of `Logback`/`Log4j2` sifting appenders while providing much more easier configuration using native Groovy/Java scripting expressions.
+Bobbin leverages the concept of `Logback`/`Log4j2` sifting appenders while providing much more easier configuration using native `Groovy/Java` scripting expressions.
 
 Bobbin is high-performance logger optimized to be used in heavy load multi-threaded environments (with hundreds of persistent threads - especially those with persistent threads like batch and messaging applications).
 
