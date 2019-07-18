@@ -60,7 +60,7 @@ This is the one and only configuration file needed for `Bobbin`.
     },
     {
       "name": "io.infinite.bobbin.destinations.ConsoleDestination",
-      "levels": "['warn', 'error'].contains(level)"
+      "levels": "['warn', 'error'].contains(level)" (8)
     }
   ]
 }
