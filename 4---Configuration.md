@@ -1,3 +1,10 @@
+- [Configuration](#configuration)
+  * [Bobbin.json](#bobbinjson)
+  * [Example config:](#example-config-)
+  * [All configuration parameters](#all-configuration-parameters)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 ### Configuration
 
 `Bobbin` is configured using only 1 file: `Bobbin.json`
@@ -24,7 +31,7 @@ This is the one and only configuration file needed for `Bobbin`.
   "levels": "['debug', 'info', 'warn', 'error'].contains(level)", (1)
   "destinations": [
     {
-      "name": "io.infinite.bobbin.destinations.FileDestination", <2>
+      "name": "io.infinite.bobbin.destinations.FileDestination", (2)
       "properties": {
         "fileName": "\"./LOGS/PLUGINS/INPUT/${className}/${level}/${className}_${level}.log\"" (3)
       },
@@ -40,7 +47,7 @@ This is the one and only configuration file needed for `Bobbin`.
     {
       "name": "io.infinite.bobbin.destinations.FileDestination",
       "properties": {
-        "fileName": "\"./LOGS/THREADS/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log\"" <6>
+        "fileName": "\"./LOGS/THREADS/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log\"" (6)
       },
       "classes": "className.contains('io.infinite.')"
     },
@@ -58,18 +65,19 @@ This is the one and only configuration file needed for `Bobbin`.
   ]
 }
 ```
-(1) `Root` configuration of `logging level`
-(2) `io.infinite.bobbin.destinations.FileDestination.groovy` OR `io.infinite.bobbin.destinations.ConsoleDestination.groovy`
-(3) File name mask, recalculated for each line (message)
-(4) Narrows down the `Root` `classes` configuration from default (`all`/`true`) to `conf.plugins.input` package.
-(5) Classes with package name `conf.plugins.output` are having dedicated log file
-(6) All `Groovy` script configurations support the following fields:
-- `threadName`, `threadGroupName`
-- `className`, `level`
-- `date`, `dateTime`
-- `MDC` fields
-(7) All `warnings` and `errors` are stored in 1 file
-(8) Narrows down the `Root` `logging level` configuration from default (`all`/`true`) to `warn` and `error` only.
+
+1. `Root` configuration of `logging level`
+2. `io.infinite.bobbin.destinations.FileDestination.groovy` OR `io.infinite.bobbin.destinations.ConsoleDestination.groovy`
+3. File name mask, recalculated for each line (message)
+4. Narrows down the `Root` `classes` configuration from default (`all`/`true`) to `conf.plugins.input` package.
+5. Classes with package name `conf.plugins.output` are having dedicated log file
+6. All `Groovy` script configurations support the following fields:
+    - `threadName`, `threadGroupName`
+    - `className`, `level`
+    - `date`, `dateTime`
+    - `MDC` fields
+7. All `warnings` and `errors` are stored in 1 file
+8. Narrows down the `Root` `logging level` configuration from default (`all`/`true`) to `warn` and `error` only.
 
 #### All configuration parameters
 
