@@ -18,6 +18,7 @@
 ### Foreword
 
 Possibly due to a certain lack of theoretical provision, Logging has always been a zone of turbulence in the Java world.
+
 This caused a diversity of logging libraries to appear over the time, such as:
 - Log4j
 - Java Util Logging
@@ -38,6 +39,7 @@ lightweight yet functionally saturated Logger using latest technology such as sc
 #### Declarative programming in Logger configuration
 
 Existing logging solutions provide only partial support for scripting in configuration.
+
 We end up doing declarative programming in logger configuration (XML, JSON, YAML, programmatic configuration) rather 
 than configuring logger to dynamically interpret configuration values during run-time using imperative scripting.
 
@@ -60,17 +62,20 @@ And there is no support for Groovy message text formatting (encoder pattern).
 #### Complicated and verbose configuration
 
 Let's take examples of Logback and Log4j2.
+
 It is impossible to configure log level on the appender level.
 
 - Appenders are defined separately from Loggers and Loggers reference the appender using `AppenderRef`.
 - Only Loggers accept Level and Class Name configuration
 
 Let's say we would like to exclude `debug` of class `Foo` from a specific log file, without affecting other log files and classes.
+
 In Logback this is solved using Groovy Script Filter on Appender, but when we have many appenders - configuration is duplicated and its size grows quickly.
 
 #### Log files per Log Level
 
 We could not find how to store each log level in individual file with efficient configuration.
+
 Existing possibilities require duplication of appenders per log level.
 
 #### Class name filtering on Root logger
@@ -80,7 +85,9 @@ Only log level is configurable on Root logger, however there is no possibility f
 > There is a disconnect between how the log data is produced by the application and how it is being consumed by the Logger
 
 As a historical practice, loggers (and their configuration) are Class-centric, rather than file-centric.
+
 However the human perception is more logical towards expectation around end file contents, rather than bothering about specific classes.
+
 In practice this misconception causes functional limitations for existing loggers such as:
 - Complicated configuration of file naming, log separation and archiving
 - Irrational logger configuration
@@ -95,6 +102,7 @@ For example:
 #### Full support for scripting in logger run-time configuration files
 
 Bobbin is using the configuration as a placeholder for Groovy scripts that define the run-time operation of the logger.
+
 Here is how the above `filter` example would have looked like when logger is configured to interpret imperative run-time scripts:
 
 ```json
@@ -112,6 +120,7 @@ Each and every aspect of the logger is configurable using Groovy Script:
 #### Easy and concise configuration
 
 Bobbin **does not need** `Encoders`, `Patterns`, `Filters`, `Discriminators` and many other excessive stuff.
+
 It is configured by a very small number of main parameters:
 
 1) Levels
