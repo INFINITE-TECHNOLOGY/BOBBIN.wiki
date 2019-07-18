@@ -4,10 +4,11 @@
     + [Add Gradle dependency](#add-gradle-dependency)
   * [Using with Spring Boot](#using-with-spring-boot)
   * [Using with Groovy](#using-with-groovy)
-  * [Using with Java (Slf4j)](#using-with-java--slf4j-)
+  * [Using with Java and Slf4j](#using-with-java-and-slf4j)
   * [Standalone usage](#standalone-usage)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 ## Usage
 
@@ -104,7 +105,7 @@ class Greeter {
 }
 ```
 
-### Using with Java (Slf4j)
+### Using with Java and Slf4j
 
 Use explicit `Slf4j` logger factory:
 
