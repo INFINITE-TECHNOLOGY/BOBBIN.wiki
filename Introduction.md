@@ -7,6 +7,9 @@
     + [Class name filtering on Root logger](#class-name-filtering-on-root-logger)
   * [The Solution](#the-solution)
     + [Full support for scripting in logger run-time configuration files](#full-support-for-scripting-in-logger-run-time-configuration-files)
+    + [Easy and concise configuration](#easy-and-concise-configuration)
+    + [Log files per Log Level](#log-files-per-log-level-1)
+    + [By it's nature, Bobbin Logger is thread-safe.](#by-it-s-nature--bobbin-logger-is-thread-safe)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -106,11 +109,11 @@ Each and every aspect of the logger is configurable using Groovy Script:
 - Message Formats
 - File Names
 
-> Easy and concise configuration
+#### Easy and concise configuration
 
-Bobbin does not need Encoders, Patterns, Filters, Discriminators and many other excessive stuff.
+Bobbin **does not need** `Encoders`, `Patterns`, `Filters`, `Discriminators` and many other excessive stuff.
+It is configured by a very small number of main parameters:
 
-It is configured by a very small number of primary conceptual entities:
 1) Levels
 2) Class Names
 3) Destinations
@@ -123,12 +126,12 @@ There are also very few supplementary parameters:
 
 Very easy to remember isn't it? But so much freedom to manipulate.
 
-> Log files per Log Level
+#### Log files per Log Level
 
 Just put `${level}` into the file name mask parameter of Bobbin configuration.
 
-> By it's nature, Bobbin Logger is thread-safe.
+#### By it's nature, Bobbin Logger is thread-safe.
 
 Bobbin does not have any synchronized statements or methods. It also does not use any Thread Locals.
 
-It fully relies on JWM method operand stack thread isolation and therefore can be used both in Instance and Static contexts allowing maximum unhampered performance.
+It fully relies on JVM method variable scope thread isolation (method local variables are thread safe) and therefore can be used both in Instance and Static contexts allowing maximum unhampered performance.
