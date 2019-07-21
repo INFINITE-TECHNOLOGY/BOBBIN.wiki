@@ -1,6 +1,6 @@
 - [Configuration](#configuration)
   * [Bobbin.json](#bobbinjson)
-  * [Example config:](#example-config)
+  * [Example config](#example-config)
   * [All configuration parameters](#all-configuration-parameters)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
