@@ -1,6 +1,6 @@
 - [Configuration](#configuration)
   * [Bobbin.json](#bobbinjson)
-  * [Example config:](#example-config-)
+  * [Example config:](#example-config)
   * [All configuration parameters](#all-configuration-parameters)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
@@ -24,7 +24,7 @@ This is the one and only configuration file needed for `Bobbin`.
 
 `Bobbin.json` is de-serialized using `Jackson Databind` into [BobbinConfiguration](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/BobbinConfig.groovy) class.
 
-#### Example config:
+#### Example config
 
 ```json
 {
