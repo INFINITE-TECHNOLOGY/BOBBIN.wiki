@@ -18,9 +18,9 @@ Please do not try to interpret `Bobbin` configuration within the legacy context.
 
 This is the one and only configuration file needed for `Bobbin`.
 
-`Bobbin.json` should be located either in application working directory or in resources directory.
+`Bobbin.json` should be located either in `application working directory` or in `resources directory`.
 
-> The presence of `Bobbin.json` in the working directory of the application makes precedence.
+> The presence of `Bobbin.json` in the `working directory` of the application makes **precedence**.
 
 `Bobbin.json` is de-serialized using `Jackson Databind` into [BobbinConfiguration](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/BobbinConfig.groovy) class.
 
