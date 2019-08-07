@@ -141,6 +141,6 @@ Just put `${level}` into the file name mask parameter of Bobbin configuration.
 
 #### By it's nature, Bobbin Logger is thread-safe.
 
-Bobbin does not have any synchronized statements or methods. It also does not use any Thread Locals.
+Bobbin does not have any synchronized statements or methods.
 
-It fully relies on JVM method variable scope thread isolation (method local variables are thread safe) and therefore can be used both in Instance and Static contexts allowing maximum unhampered performance.
+Each Bobbin instance maintains separate sets of file descriptors per thread (using ThreadLocal), thus achieving thread safety of data written into the log files.
