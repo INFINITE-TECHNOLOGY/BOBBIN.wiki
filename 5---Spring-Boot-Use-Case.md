@@ -42,7 +42,7 @@ Now let's configure `Bobbin`.
 
 Add dependency to your `build.gradle`:
 ```
-compile "io.infinite:bobbin:2.0.4"
+compile "io.i-t:bobbin:2.0.10"
 ```
 
 > ❗ `Spring Boot` comes with non-transient `Logback` dependency - which is will cause conflicts in `Slf4j` binding when `Bobbin` is used. Therefore you need to explicitly exclude `Logback` from the build to use `Bobbin` with `Spring Boot`.
