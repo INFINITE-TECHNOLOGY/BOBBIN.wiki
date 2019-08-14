@@ -81,7 +81,7 @@ compile "org.codehaus.groovy:groovy-all:2.5.4"
 Add `Bobbin` dependency to `build.gradle`:
 
 ```groovy
-compile 'io.i-t:2.0.10'
+compile 'io.i-t:bobbin:2.0.10'
 ```
 
 ### Using with Spring Boot
