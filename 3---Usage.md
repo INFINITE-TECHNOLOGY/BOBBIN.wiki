@@ -26,6 +26,8 @@
 
 > ❇ We have created a [sample Maven project](https://github.com/INFINITE-TECHNOLOGY/BOBBIN_MAVEN_EXAMPLE) with `pom.xml` containing `Bobbin` dependency - please refer to it if there is any difficulty configuring `pom.xml` following the below steps.
 
+> ❇ Bobbin is available both in `JCenter` and `Maven Central` repositories.
+
 If not yet present, add `JCenter` repository:
 
 ```xml
@@ -59,6 +61,8 @@ Add `Bobbin` dependency to `pom.xml`:
 ```
 
 #### Add Gradle dependency
+
+> ❇ Bobbin is available both in `JCenter` and `Maven Central` repositories.
 
 If not yet present, add `JCenter` repository to `build.gradle`:
 
