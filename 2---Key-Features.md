@@ -53,7 +53,7 @@ A conventional thinking: a logger is assigned to one and only one class name or 
 
 ```json
 {
-  "classes": "className.contains('io.i-t.') || className.endsWith('.HttpSender')"
+  "classes": "className.contains('io.infinite.') || className.endsWith('.HttpSender')"
 }
 ```
 
