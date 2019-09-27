@@ -18,9 +18,9 @@
 
 `Bobbin` is publicly available via `JCenter` repository:
 
-<a href='https://bintray.com/infinite-technology/m2/bobbin?source=watch' alt='Get automatic notifications about new "bobbin" versions'><img src='https://www.bintray.com/docs/images/bintray_badge_color.png'></a>
+<a href='https://bintray.com/infinite-technology/io.i-t/bobbin?source=watch' alt='Get automatic notifications about new "bobbin" versions'><img src='https://www.bintray.com/docs/images/bintray_badge_color.png'></a>
 
-[ ![Download](https://api.bintray.com/packages/infinite-technology/m2/bobbin/images/download.svg) ](https://bintray.com/infinite-technology/m2/bobbin/_latestVersion)
+[ ![Download](https://api.bintray.com/packages/infinite-technology/io.i-t/bobbin/images/download.svg) ](https://bintray.com/infinite-technology/io.i-t/bobbin/_latestVersion)
 
 #### Add Maven dependency
 
