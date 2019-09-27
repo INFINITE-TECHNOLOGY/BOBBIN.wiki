@@ -56,7 +56,7 @@ Add `Bobbin` dependency to `pom.xml`:
 <dependency>
   <groupId>io.i-t</groupId>
   <artifactId>bobbin</artifactId>
-  <version>2.0.10</version>
+  <version>2.0.13</version>
 </dependency>
 ```
 
@@ -81,7 +81,7 @@ compile "org.codehaus.groovy:groovy-all:2.5.4"
 Add `Bobbin` dependency to `build.gradle`:
 
 ```groovy
-compile 'io.i-t:bobbin:2.0.10'
+compile 'io.i-t:bobbin:2.0.13'
 ```
 
 ### Using with Spring Boot
