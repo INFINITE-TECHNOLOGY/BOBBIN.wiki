@@ -1,5 +1,5 @@
 - [Configuration](#configuration)
-  * [Bobbin.json](#bobbinjson)
+  * [Bobbin.yml](#bobbinyml)
   * [Example config](#example-config)
   * [All configuration parameters](#all-configuration-parameters)
 
@@ -7,90 +7,72 @@
 
 ### Configuration
 
-`Bobbin` is configured using only 1 file: `Bobbin.json`
+`Bobbin` is configured using only 1 file: `Bobbin.yml`
 
 > ❗ Bobbin configuration is conceptually different from other Logging Frameworks.
 Please do not try to interpret `Bobbin` configuration within the legacy context. Let's start with a fresh thinking.
 
 `Bobbin` configuration is very intuitive and directly reflects on `Bobbin` run-time operation.
 
-#### Bobbin.json
-
+#### Bobbin.yml
 This is the one and only configuration file needed for `Bobbin`.
 
-`Bobbin.json` should be located either in `application working directory` or in `resources directory`.
+`Bobbin.yml` should be located either in `application working directory`.
 
-> The presence of `Bobbin.json` in the `working directory` of the application makes **precedence**.
-
-`Bobbin.json` is de-serialized using `Jackson Databind` into [BobbinConfiguration](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/BobbinConfig.groovy) class.
+`Bobbin.yml` is de-serialized using `Jackson Databind` into [BobbinConfiguration](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/BobbinConfig.groovy) class.
 
 #### Example config
 
-```json
-{
-  "levels": "['debug', 'info', 'warn', 'error'].contains(level)", (1)
-  "destinations": [
-    {
-      "name": "io.infinite.bobbin.destinations.FileDestination", (2)
-      "properties": {
-        "fileName": "\"./LOGS/PLUGINS/INPUT/${className}/${level}/${className}_${level}.log\"" (3)
-      },
-      "classes": "className.contains('conf.plugins.input')" (4)
-    },
-    {
-      "name": "io.infinite.bobbin.destinations.FileDestination",
-      "properties": {
-        "fileName": "\"./LOGS/PLUGINS/OUTPUT/${className}/${level}/${threadName}_${level}_${date}.log\"" (5)
-      },
-      "classes": "className.contains('conf.plugins.output')" (5)
-    },
-    {
-      "name": "io.infinite.bobbin.destinations.FileDestination",
-      "properties": {
-        "fileName": "\"./LOGS/THREADS/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log\"" (6)
-      },
-      "classes": "className.contains('io.infinite.')"
-    },
-    {
-      "name": "io.infinite.bobbin.destinations.FileDestination",
-      "properties": {
-        "fileName": "\"./LOGS/ALL/WARNINGS_AND_ERRORS_${date}.log\"" (7)
-      },
-      "levels": "['warn', 'error'].contains(level)"
-    },
-    {
-      "name": "io.infinite.bobbin.destinations.ConsoleDestination",
-      "levels": "['warn', 'error'].contains(level)" (8)
-    }
-  ]
-}
+```yaml
+destinations:
+  - name: io.infinite.bobbin.config.ConsoleDestinationConfig
+    levels: [warn, error, info]
+  - name: io.infinite.bobbin.config.FileDestinationConfig
+    packages: [io.infinite, com.google]
+    fileName: ("./LOGS/INFINITE/${className}/${level}/${className}_${level}_${date}.log")
+  - name: io.infinite.bobbin.config.FileDestinationConfig
+    fileName: ("./LOGS/PACKAGES/${className}/${level}/${className}_${level}_${date}.log")
+    format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '\n'
 ```
 
-1. `Root` configuration of `logging level`
-2. `io.infinite.bobbin.destinations.FileDestination.groovy` OR `io.infinite.bobbin.destinations.ConsoleDestination.groovy`
-3. File name mask, recalculated for each line (message)
-4. Narrows down the `Root` `classes` configuration from default (`all`/`true`) to `conf.plugins.input` package.
-5. Classes with package name `conf.plugins.output` are having dedicated log file
-6. All `Groovy` script configurations support the following fields:
-    - `threadName`, `threadGroupName`
-    - `className`, `level`
-    - `date`, `dateTime`
-    - `MDC` fields
-7. All `warnings` and `errors` are stored in 1 file
-8. Narrows down the `Root` `logging level` configuration from default (`all`/`true`) to `warn` and `error` only.
+##### BobbinConfig
 
-#### All configuration parameters
+This is the parent object of `Bobbin.yml` configuration.
 
-A complete list of configuration parameters is same for `Root` and `Destination` configuration and includes:
+It has only 1 field: `destinations`, representing an array of "Destination" configurations.
 
-- **`levels`** - `boolean` `Groovy` expression - default value `all` (`true`)
-- **`classes`** - `boolean` `Groovy` expression - default value `all` (`true`)
+##### Destinations
+
+`Destination` configuration represents serialized instance of a class extending [io.infinite.bobbin.config.AbstractDestinationConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractDestinationConfig.groovy).
+
+At the moment `Bobbin` supports 2 `Destinations` out of the box:
+- ConsoleDestinationConfig
+- FileDestinationConfig
+
+Custom `Destinations` can be added by `Bobbin` users by extending [io.infinite.bobbin.config.AbstractDestinationConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractDestinationConfig.groovy) class.
+
+`Destination` configuration class is specified using **name** field, i.e.:
+```yaml
+destinations:
+  - name: my.own.DestinationImplementationConfig
+...
+```
+
+###### Common settings
+
+All destinations share a set of standard parameters, configurable by user.
+- **`levels`** - `String` list of enabled logging level names. Empty list means *all enabled*; Use `[none]` to disable all.
+- **`packages`** - `String` list of enabled package names. Empty list means *all enabled*; Use `[none]` to disable all. Packages with their names starting with values from this list are enabled.
+- **`classes`** - `String` list of enabled class names. Empty list means *all enabled*; Use `[none]` to disable all.
+- **`filter`** - `Boolean` `Groovy` expression. Optional filter - `True` means the message is filtered-out (excluded) from log.
 - **`dateFormat`** - `String` parameter - default value `yyyy-MM-dd`
 - **`dateTimeFormat`** - `String` parameter - default value `yyyy-MM-dd HH:mm:ss:SSS`
-- **`format`** - `String` `Groovy` expression - format of `Slf4j` `log(message)` - default value `"dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '\\n'"`
+- **`format`** - `String` `Groovy` expression - format of `Slf4j` `log(message)` - default value `dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '\n'`
 - **`formatThrowable`** - `String` `Groovy` expression - format of `Slf4j` `log(message, throwable)`
 - **`formatArg`** - `String` `Groovy` expression - format of `Slf4j` `log(message, arg)`
 - **`formatArgs`** - `String` `Groovy` expression - format of `Slf4j` `log(message, args...)`
 - **`formatArg1Arg2`** - `String` `Groovy` expression - format of `Slf4j` `log(message, arg1, arg2)`
 
-`Destinations` can override any of `Root` parameters.
+###### ConsoleDestinationConfig
+
+###### FileDestinationConfig
