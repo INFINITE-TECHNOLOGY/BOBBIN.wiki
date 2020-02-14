@@ -39,10 +39,8 @@ This is a traditional paradigm which is so old that people just take it is as so
 
 With Bobbin it is possible to configure enabled logger levels in a granular way without filter, using array:
 
-```json
-{
-  "levels": "['info'].contains(level)"
-}
+```yaml
+levels: [warn, error, info]
 ```
 
 #### Classes
@@ -51,10 +49,8 @@ A conventional thinking: a logger is assigned to one and only one class name or 
 
 **The Bobbin thinking**: a logger can have multiple classes and package names attached to it.
 
-```json
-{
-  "classes": "className.contains('io.infinite.') || className.endsWith('.HttpSender')"
-}
+```yaml
+packages: [io.infinite, com.google]
 ```
 
 #### Scripting
@@ -67,8 +63,6 @@ All parameters of Bobbin configuration are interpreted as Groovy scripts:
 
 Here is an example of message format configuration:
 
-```json
-{
-  "format": "\"${dateTime}|${level}|${threadName}|${className}|${message}\""
-}
+```yaml
+format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '\n'
 ```
