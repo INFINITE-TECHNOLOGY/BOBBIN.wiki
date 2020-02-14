@@ -105,10 +105,8 @@ Bobbin is using the configuration as a placeholder for Groovy scripts that defin
 
 Here is how the above `filter` example would have looked like when logger is configured to interpret imperative run-time scripts:
 
-```json
-{
-  "levels": "['info'].contains(level)"
-}
+```yaml
+levels: [warn, error, info]
 ```
 
 Each and every aspect of the logger is configurable using Groovy Script:
@@ -124,23 +122,25 @@ Bobbin **does not need** `Encoders`, `Patterns`, `Filters`, `Discriminators` and
 It is configured by a very small number of main parameters:
 
 1) Levels
-2) Class Names
-3) Destinations
-4) Message format
+2) Packages
+3) Class Names
+4) Destinations
+5) Message format
 
 There are also very few supplementary parameters:
 
 1) File name
 2) Supplementary message formats (such as message with throwable)
+3) Optional filter expression
 
-Very easy to remember isn't it? But so much freedom to manipulate.
+Very logical, right? *Simplicity is the ultimate sophistication.*
 
 #### Log files per Log Level
 
 Just put `${level}` into the file name mask parameter of Bobbin configuration.
 
-#### By it's nature, Bobbin Logger is thread-safe.
+#### By it's nature, Bobbin Logger is thread-friendly.
 
-Bobbin does not have any synchronized statements or methods.
+Bobbin uses minimal number of synchronized statements providing a simple yet complete concurrency model.
 
 Each Bobbin instance maintains separate sets of file descriptors per thread (using ThreadLocal), thus achieving thread safety of data written into the log files.
