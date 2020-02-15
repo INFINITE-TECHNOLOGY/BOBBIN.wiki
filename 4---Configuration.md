@@ -35,19 +35,13 @@ destinations:
     format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '\n'
 ```
 
-##### BobbinConfig
-
-This is the parent object of `Bobbin.yml` configuration.
-
-It has only 1 field: `destinations`, representing an array of "Destination" configurations.
-
 ##### Destinations
 
 `Destination` configuration represents serialized instance of a class extending [io.infinite.bobbin.config.AbstractDestinationConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractDestinationConfig.groovy).
 
 At the moment `Bobbin` supports 2 `Destinations` out of the box:
-- ConsoleDestinationConfig
-- FileDestinationConfig
+- [ConsoleDestinationConfig](#ConsoleDestinationConfig)
+- [FileDestinationConfig](#FileDestinationConfig)
 
 Custom `Destinations` can be added by `Bobbin` users by extending [io.infinite.bobbin.config.AbstractDestinationConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractDestinationConfig.groovy) class.
 
@@ -75,4 +69,24 @@ All destinations share a set of standard parameters, configurable by user.
 
 ###### ConsoleDestinationConfig
 
+This destination sends output to console - STD IN. (STD ERR is not used at the moment).
+
+It does not have any additional configuration.
+
 ###### FileDestinationConfig
+
+This destination sends output to files.
+
+It has additional setting: `fileName`.
+
+`fileName` is a file name mask in a form of a `Groovy` expression, recalculated for each log message (each line).
+
+It allows to efficiently split the files using minimal configuration using built-in substitutes:
+
+- `level`
+- `className`
+- `date`
+- `dateTime`
+- `thread`
+- `threadGroup`
+- `MDC` variables
