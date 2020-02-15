@@ -1,10 +1,11 @@
 - [Configuration](#configuration)
   * [Bobbin.yml](#bobbinyml)
   * [Example config](#example-config)
-    + [Destinations](#destinations)
-      - [Common settings](#common-settings)
-      - [ConsoleDestinationConfig](#consoledestinationconfig)
-      - [FileDestinationConfig](#filedestinationconfig)
+  * [Destinations](#destinations)
+    + [Common settings](#common-settings)
+    + [ConsoleDestinationConfig](#consoledestinationconfig)
+    + [FileDestinationConfig](#filedestinationconfig)
+  * [Zero conf](#zero-conf)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -38,7 +39,7 @@ destinations:
     format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '\n'
 ```
 
-##### Destinations
+#### Destinations
 
 `Destination` configuration represents serialized instance of a class extending [io.infinite.bobbin.config.AbstractDestinationConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractDestinationConfig.groovy).
 
@@ -55,7 +56,7 @@ destinations:
 ...
 ```
 
-###### Common settings
+##### Common settings
 
 All destinations share a set of standard parameters, configurable by user.
 - **`levels`** - `String` list of enabled logging level names. Empty list means *all enabled*; Use `[none]` to disable all.
@@ -70,13 +71,13 @@ All destinations share a set of standard parameters, configurable by user.
 - **`formatArgs`** - `String` `Groovy` expression - format of `Slf4j` `log(message, args...)`
 - **`formatArg1Arg2`** - `String` `Groovy` expression - format of `Slf4j` `log(message, arg1, arg2)`
 
-###### ConsoleDestinationConfig
+##### ConsoleDestinationConfig
 
 This destination sends output to console - STD IN. (STD ERR is not used at the moment).
 
 It does not have any additional configuration.
 
-###### FileDestinationConfig
+##### FileDestinationConfig
 
 This destination sends output to files.
 
@@ -93,3 +94,12 @@ It allows to efficiently split the log files using minimal configuration using b
 - `thread`
 - `threadGroup`
 - `MDC` variables
+
+#### Zero conf
+
+That being said, `Bobbin` allows you to get up and running quickly by providing a default configuration, suitable for many scenarios:
+
+- `info`, `warn`, `error` are output to Console
+- `error` is additionally output to `./error.log`
+
+So ultimately you don't even need to configure anything to use `Bobbin`.
