@@ -42,7 +42,7 @@ Now let's configure `Bobbin`.
 
 Add dependency to your `build.gradle`:
 ```
-compile "io.i-t:bobbin:2.0.10"
+compile "io.i-t:bobbin:3.0.0"
 ```
 
 > ❗ `Spring Boot` comes with non-transient `Logback` dependency - which is will cause conflicts in `Slf4j` binding when `Bobbin` is used. Therefore you need to explicitly exclude `Logback` from the build to use `Bobbin` with `Spring Boot`.
@@ -56,32 +56,19 @@ configurations {
 }
 ```
 
-Create `Bobbin.json` in your application resource directory or in the working directory:
+Create `Bobbin.yml` in your application resource directory or in the working directory:
 
-```json
-{
-  "levels": "['debug', 'info', 'warn', 'error'].contains(level)",
-  "destinations": [
-    {
-      "name": "io.infinite.bobbin.destinations.FileDestination",
-      "properties": {
-        "fileName": "\"./LOGS/THREADS/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log\""
-      },
-      "classes": "className.contains('io.infinite.')"
-    },
-    {
-      "name": "io.infinite.bobbin.destinations.FileDestination",
-      "properties": {
-        "fileName": "\"./LOGS/ALL/WARNINGS_AND_ERRORS_${date}.log\""
-      },
-      "levels": "['warn', 'error'].contains(level)"
-    },
-    {
-      "name": "io.infinite.bobbin.destinations.ConsoleDestination",
-      "levels": "['warn', 'error'].contains(level)"
-    }
-  ]
-}
+```yaml
+destinations:
+  - name: io.infinite.bobbin.config.ConsoleDestinationConfig
+    levels: [warn, error, info]
+  - name: io.infinite.bobbin.config.FileDestinationConfig
+    packages: [your.package.name]
+    fileName: ("./LOGS/APP/THREADS/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log")
+    levels: [warn, error, info]
+  - name: io.infinite.bobbin.config.FileDestinationConfig
+    fileName: ("./LOGS/ALL/WARNINGS_AND_ERRORS_${date}.log")
+    levels: [warn, error, info]
 ```
 
 One of the main features of `Bobbin` is that it easily separates the logging output into dedicated log files
@@ -91,56 +78,37 @@ So why would we have to bother looking for our HTTP logs in the files with other
 
 Let's separate Spring Boot HTTP logs into a dedicated file for our ease!
 
-Add a new `destination` into `Bobbin.json`:
+Add a new `destination` into `Bobbin.yml`:
 
-```json
-    {
-      "name": "io.infinite.bobbin.destinations.FileDestination",
-      "properties": {
-        "fileName": "\"./LOGS/SPRING_WEB/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log\""
-      },
-      "classes": "className.contains('org.springframework.web')"
-    }
+```yml
+  - name: io.infinite.bobbin.config.FileDestinationConfig
+    packages: [org.springframework.web]
+    fileName: ("./LOGS/SPRING_WEB/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log")
+    levels: [warn, error, info, debug]
 ``` 
 
 As you can see we are writing logs from classes with Package Name having `'org.springframework.web'` into `SPRING_WEB` 
 directory!
 
-Simple, isn't it?
+Simple, right?
 
-Here is how the complete `Bobbin.json` config looks like:
+Here is how the complete `Bobbin.yml` config looks like:
 
-```json
-{
-  "levels": "['debug', 'info', 'warn', 'error'].contains(level)",
-  "destinations": [
-    {
-      "name": "io.infinite.bobbin.destinations.FileDestination",
-      "properties": {
-        "fileName": "\"./LOGS/THREADS/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log\""
-      },
-      "classes": "className.contains('io.infinite.')"
-    },
-    {
-      "name": "io.infinite.bobbin.destinations.FileDestination",
-      "properties": {
-        "fileName": "\"./LOGS/ALL/WARNINGS_AND_ERRORS_${date}.log\""
-      },
-      "levels": "['warn', 'error'].contains(level)"
-    },
-    {
-      "name": "io.infinite.bobbin.destinations.FileDestination",
-      "properties": {
-        "fileName": "\"./LOGS/SPRING_WEB/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log\""
-      },
-      "classes": "className.contains('org.springframework.web')"
-    },
-    {
-      "name": "io.infinite.bobbin.destinations.ConsoleDestination",
-      "levels": "['warn', 'error'].contains(level)"
-    }
-  ]
-}
+```yml
+destinations:
+  - name: io.infinite.bobbin.config.ConsoleDestinationConfig
+    levels: [warn, error, info]
+  - name: io.infinite.bobbin.config.FileDestinationConfig
+    packages: [your.package.name]
+    fileName: ("./LOGS/APP/THREADS/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log")
+    levels: [warn, error, info]
+  - name: io.infinite.bobbin.config.FileDestinationConfig
+    fileName: ("./LOGS/ALL/WARNINGS_AND_ERRORS_${date}.log")
+    levels: [warn, error, info]
+  - name: io.infinite.bobbin.config.FileDestinationConfig
+    packages: [org.springframework.web]
+    fileName: ("./LOGS/SPRING_WEB/${threadGroupName}/${threadName}/${level}/${threadName}_${level}_${date}.log")
+    levels: [warn, error, info, debug]
 ```
 
 And here is the `.\LOGS\SPRING_WEB\main\http-nio-8089-exec-1\debug\http-nio-8089-exec-1_debug_2019-03-22.log` file contents:
