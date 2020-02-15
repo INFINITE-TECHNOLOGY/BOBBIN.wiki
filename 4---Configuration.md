@@ -81,7 +81,7 @@ It has additional setting: `fileName`.
 
 `fileName` is a file name mask in a form of a `Groovy` expression, recalculated for each log message (each line).
 
-It allows to efficiently split the files using minimal configuration using built-in substitutes:
+It allows to efficiently split the log files using minimal configuration using built-in substitutes:
 
 - `level`
 - `className`
