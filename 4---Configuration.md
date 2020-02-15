@@ -1,7 +1,10 @@
 - [Configuration](#configuration)
   * [Bobbin.yml](#bobbinyml)
   * [Example config](#example-config)
-  * [All configuration parameters](#all-configuration-parameters)
+    + [Destinations](#destinations)
+      - [Common settings](#common-settings)
+      - [ConsoleDestinationConfig](#consoledestinationconfig)
+      - [FileDestinationConfig](#filedestinationconfig)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
