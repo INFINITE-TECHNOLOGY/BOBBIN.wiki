@@ -84,7 +84,7 @@ compile 'io.i-t:bobbin:3.0.0'
 
 ### Using with Spring Boot
 
-> ❗ `Spring Boot` comes with non-transient `Logback` dependency - which is will cause conflicts in `Slf4j` binding when `Bobbin` is used. Therefore you need to explicitly exclude `Logback` from the build to use `Bobbin` with `Spring Boot`.
+> ❗ `Spring Boot` comes with transient `Logback` dependency - which is will cause conflicts in `Slf4j` binding when `Bobbin` is used. Therefore you need to explicitly exclude `Logback` from the build to use `Bobbin` with `Spring Boot`.
 
 For example, in `build.gradle`:
 
