@@ -17,7 +17,7 @@
 
 ### Foreword
 
-Possibly due to a certain lack of theoretical provision, Logging has always been a zone of turbulence in the Java world.
+Possibly due to a certain lack of theoretical research, Logging has always been a zone of turbulence in the Java world.
 
 This caused a diversity of logging libraries to appear over the time, such as:
 - Log4j
@@ -28,11 +28,11 @@ This caused a diversity of logging libraries to appear over the time, such as:
 
 Aiming to address the limitations of others, each one of them unfortunately has been bringing its own shortcomings.
 
-While from the code standardization perspective things got improved with the adaptation of Slf4j as a logging 
+While from the code standardization perspective things got improved with the adaptation of `Slf4j` as a logging 
 abstraction layer, there are still unresolved issues in the existing logging frameworks.
 
-As an Open Source Community, we are taking initiative to come up with a new revolutionary approach to create a 
-lightweight yet functionally saturated Logger using latest technology such as scripting.
+`Infinite TECH` has taken the initiative to come up with a new approach to create a 
+lightweight yet functionally saturated Logger with advanced features such as scripting.
 
 ### Problems
 
