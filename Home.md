@@ -8,7 +8,7 @@
 
 ## Purpose
 
-Bobbin is `Slf4j`-compatible logging library written in `Groovy` and supported both in `Groovy` and `Java` projects.
+`Bobbin` is `Slf4j`-compatible logging library written in `Groovy` and supported both in `Groovy` and `Java` projects.
 
 ## In short
 
