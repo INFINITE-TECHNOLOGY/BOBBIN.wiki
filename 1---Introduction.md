@@ -147,3 +147,5 @@ Just put `${level}` into the file name mask parameter of `Bobbin` configuration.
 `Bobbin` is thread-friendly by design. It uses minimal number of synchronized statements providing a simple concurrency model.
 
 `Bobbin` maintains separate sets of files per thread (using ThreadLocal), achieving thread safety of data written into the log files.
+
+[Next: Key Features](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki/2---Key-Features)
