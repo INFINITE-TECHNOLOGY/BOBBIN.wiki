@@ -6,10 +6,11 @@
     + [Log files per Log Level](#log-files-per-log-level)
     + [Class name filtering on Root logger](#class-name-filtering-on-root-logger)
   * [The Solution](#the-solution)
-    + [Full support for scripting in logger run-time configuration files](#full-support-for-scripting-in-logger-run-time-configuration-files)
-    + [Easy and concise configuration](#easy-and-concise-configuration)
+    + [Imperative configuration](#imperative-configuration)
+    + [Scripting](#scripting)
+    + [Simple and short configuration](#simple-and-short-configuration)
     + [Log files per Log Level](#log-files-per-log-level-1)
-    + [By it's nature, Bobbin Logger is thread-safe.](#by-it-s-nature--bobbin-logger-is-thread-safe)
+    + [Thread-friendly](#thread-friendly)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
