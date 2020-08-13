@@ -33,9 +33,9 @@ This is a traditional paradigm which is so old that it is just taken as granted.
 
 **We change this paradigm.**
 
-> Bobbin considers log messages as separate `independent events` with different types (as per their level).
+> `Bobbin` considers log messages as independent events with different types (as per their level).
 
-With `Bobbin` it is possible to configure enabled logger levels in a granular way without filter, using array:
+With `Bobbin` it is possible to enable logging levels in a granular way without filter, using array:
 
 ```yaml
 levels: [warn, error, info]
@@ -53,14 +53,13 @@ packages: [io.infinite, com.google]
 
 #### Scripting
 
-All parameters of Bobbin configuration are interpreted as Groovy scripts:
-- Log Levels
-- Class Names
-- File Names
-- Message format
+`Bobbin` supports Java and Groovy syntax in its configuration:
+- File names
+- Message formats
+- Optional filter expression
 
 Here is an example of message format configuration:
 
 ```yaml
-format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '\n'
+format: dateTime + delimiter + MDC.get("instanceUUID") + delimiter + level + delimiter + threadName + delimiter + className + delimiter + message
 ```
