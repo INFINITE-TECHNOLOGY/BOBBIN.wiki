@@ -54,7 +54,7 @@ Add `Bobbin` dependency to `pom.xml`:
 <dependency>
   <groupId>io.i-t</groupId>
   <artifactId>bobbin</artifactId>
-  <version>3.0.0</version>
+  <version>4.1.0</version>
 </dependency>
 ```
 
@@ -79,7 +79,7 @@ compile "org.codehaus.groovy:groovy-all:2.5.4"
 Add `Bobbin` dependency to `build.gradle`:
 
 ```groovy
-compile 'io.i-t:bobbin:3.0.0'
+compile 'io.i-t:bobbin:4.1.0'
 ```
 
 ### Using with Spring Boot
@@ -144,3 +144,5 @@ class Bar {
 
 }
 ```
+
+[Next: Configuration](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki/4---Configuration)
