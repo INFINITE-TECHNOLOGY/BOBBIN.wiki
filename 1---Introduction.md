@@ -44,6 +44,7 @@ We end up doing declarative programming in logger configuration (`XML`, `JSON`, 
 than configuring logger to dynamically interpret configuration values during run-time using imperative scripting.
 
 Let's consider the example of `Logback` filter configuration to log only `INFO` messages:
+([Stackoverflow thread](https://stackoverflow.com/questions/19689223/logback-how-to-log-only-errors-to-file/53503120#53503120)
 
 ```xml
 <filter class="ch.qos.logback.classic.filter.LevelFilter">
@@ -74,7 +75,7 @@ In `Logback` this is solved using `Groovy` Script Filter on `Appender`, but when
 
 #### Log files per Log Level
 
-We could not find how to store each log level in individual file with efficient configuration.
+We could not find how to store each log level in individual file with efficient configuration using traditional `Java` loggers.
 
 Existing possibilities require duplication of appenders per log level.
 
