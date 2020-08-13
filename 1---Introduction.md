@@ -31,7 +31,7 @@ Aiming to address the limitations of others, each one of them unfortunately has 
 While from the code standardization perspective things got improved with the adaptation of `Slf4j` as a logging 
 abstraction layer, there are still unresolved issues in the existing logging frameworks.
 
-`Infinite TECH` has taken the initiative to come up with a new approach to create a 
+[i-t.io](https://i-t.io) has taken the initiative to come up with a new approach to create a 
 lightweight yet functionally saturated Logger with advanced features such as scripting.
 
 ### Problems
