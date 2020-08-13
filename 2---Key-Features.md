@@ -11,12 +11,10 @@
 
 ### Integration
 
-Bobbin fully supports `Slf4j` integration mechanism and can be used in any project with `Slf4j` - just by adding Bobbin 
-dependency during compilation.
+`Bobbin` fully supports `Slf4j` integration mechanism and can be used in any project with `Slf4j` - just by adding `Bobbin` 
+dependency into the build.
 
-> **NOTE:** for Spring Boot `logback` dependency has to be explicitly excluded in your build file.
-
-Furthermore, Bobbin can be used both in Java and Groovy projects as it is available as Maven dependency.
+`Bobbin` can be used in same environments as any other `Sfl4j` logger (such as `logback`, `log4j2`).
 
 ### Configuration
 
@@ -31,13 +29,13 @@ In Object-oriented terms, existing logging frameworks consider log messages as e
 
 This happens due to *comparable* nature of conventional Log Levels: e.g. `Trace` < `Debug` < `Info` < `Warning` < `Error`.
 
-This is a traditional paradigm which is so old that people just take it is as something granted and immutable.
+This is a traditional paradigm which is so old that it is just taken as granted.
 
 **We change this paradigm.**
 
 > Bobbin considers log messages as separate `independent events` with different types (as per their level).
 
-With Bobbin it is possible to configure enabled logger levels in a granular way without filter, using array:
+With `Bobbin` it is possible to configure enabled logger levels in a granular way without filter, using array:
 
 ```yaml
 levels: [warn, error, info]
