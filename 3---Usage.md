@@ -24,7 +24,7 @@
 
 #### Add Maven dependency
 
-> ❇ We have created a [sample Maven project](https://github.com/INFINITE-TECHNOLOGY/BOBBIN_MAVEN_EXAMPLE) with `pom.xml` containing `Bobbin` dependency - please refer to it if there is any difficulty configuring `pom.xml` following the below steps.
+> We have created a [sample Maven project](https://github.com/INFINITE-TECHNOLOGY/BOBBIN_MAVEN_EXAMPLE) with `pom.xml` containing `Bobbin` dependency - please refer to it if there is any difficulty configuring `pom.xml` following the below steps.
 
 If not yet present, add `JCenter` repository:
 
@@ -60,7 +60,7 @@ Add `Bobbin` dependency to `pom.xml`:
 
 #### Add Gradle dependency
 
-> ❇ Bobbin is available both in `JCenter` and `Maven Central` repositories.
+> `Bobbin` is available both in `JCenter` and `Maven Central` repositories.
 
 If not yet present, add `JCenter` repository to `build.gradle`:
 
@@ -84,7 +84,7 @@ compile 'io.i-t:bobbin:3.0.0'
 
 ### Using with Spring Boot
 
-> ❗ `Spring Boot` comes with transient `Logback` dependency - which is will cause conflicts in `Slf4j` binding when `Bobbin` is used. Therefore you need to explicitly exclude `Logback` from the build to use `Bobbin` with `Spring Boot`.
+> ❗ `Spring Boot` comes with `Logback` - which is will cause conflicts in `Slf4j` binding when `Bobbin` is used. Therefore you need to explicitly exclude `Logback` from the build to use `Bobbin` with `Spring Boot`.
 
 For example, in `build.gradle`:
 
