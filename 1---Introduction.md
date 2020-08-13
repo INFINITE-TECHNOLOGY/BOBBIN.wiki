@@ -101,7 +101,9 @@ For example:
 
 #### Imperative configuration
 
-Here is how the above `filter` example would have looked like when logger is configured to interpret imperative run-time scripts:
+`Bobbin` uses `YAML` configuration which is directly deserialized into its run-time structure.
+
+Here is how the above `filter` example would have looked like using `Bobbin.yml`:
 
 ```yaml
 levels: [warn, error, info]
@@ -131,16 +133,15 @@ It is configured by very few main parameters:
 6) File name
 7) Optional filter expression
 
-Very rational, right? 
-
-> *Simplicity is the ultimate sophistication.*
+Very rational, right?  *Simplicity is the ultimate sophistication.*
 
 #### Log files per Log Level
 
+No need for `SiftingAppenders` anymore.
 Just put `${level}` into the file name mask parameter of Bobbin configuration.
 
-#### By design, Bobbin Logger is thread-friendly
+#### Thread-friendly
 
-`Bobbin` uses minimal number of synchronized statements providing a simple yet complete concurrency model.
+`Bobbin` is thread-friendly by design. It uses minimal number of synchronized statements providing a simple yet complete concurrency model.
 
 Each `Bobbin` instance maintains separate sets of file descriptors per thread (using ThreadLocal), thus achieving thread safety of data written into the log files.
