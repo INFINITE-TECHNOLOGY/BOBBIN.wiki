@@ -1,9 +1,9 @@
 - [Key Features](#key-features)
-  * [Integration](#integration)
-  * [Configuration](#configuration)
-    + [Events](#events)
-    + [Classes](#classes)
-    + [Scripting](#scripting)
+  * [High performance](#high-performance)
+  * [Simple configuration](#simple-configuration)
+  * [Events](#events)
+  * [Classes](#classes)
+  * [Scripting](#scripting)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -19,7 +19,7 @@ Furthermore, due to its minimalism, `Bobbin` has only few classes and methods, w
 
 ### Simple configuration
 
-In the most simple scenario `Bobbin` **does not need** any configuration - it is using a pre-defined `zero` configuration.
+In the most simple scenario `Bobbin` **does not need** any configuration - using a pre-defined `zero` configuration.
 
 However the power of `Bobbin` is within `Bobbin.yml` -  a scalable and simple `YAML` configuration file.
 
@@ -34,11 +34,7 @@ However the power of `Bobbin` is within `Bobbin.yml` -  a scalable and simple `Y
 
 Take a look at the [samples](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki/5-Bobbin.yml-examples).
 
-### Scripting
-
-### Simple configuration
-
-#### Events
+### Events
 
 In Object-oriented terms, existing logging frameworks consider log messages as events belonging to the same hierarchy:
 - Trace
@@ -61,7 +57,7 @@ With `Bobbin` it is possible to enable logging levels in a granular way without 
 levels: [warn, error, info]
 ```
 
-#### Classes
+### Classes
 
 A conventional thinking: a logger is assigned to one and only one class name or package name.
 
@@ -71,15 +67,18 @@ A conventional thinking: a logger is assigned to one and only one class name or 
 packages: [io.infinite, com.google]
 ```
 
-#### Scripting
+### Scripting
 
-`Bobbin` supports Java and Groovy syntax in its configuration:
+`Bobbin` supports `Java` and `Groovy` syntax in its configuration:
 - File names
 - Message formats
 - Optional filter expression
+- Date and time formats
 
 Here is an example of message format configuration:
 
 ```yaml
 format: dateTime + delimiter + MDC.get("instanceUUID") + delimiter + level + delimiter + threadName + delimiter + className + delimiter + message
 ```
+
+[Next: Usage](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki/3---Usage)
