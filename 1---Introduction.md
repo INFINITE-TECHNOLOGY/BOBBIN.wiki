@@ -80,34 +80,36 @@ Existing possibilities require duplication of appenders per log level.
 
 #### Class name filtering on Root logger
 
-Only log level is configurable on Root logger, however there is no possibility for centralized control which classes are enabled to be logged.
+Only log level is configurable on Root logger, however there is no possibility for centralized control which `Class` and `Package` names are enabled to be logged.
 
-> There is a disconnect between how the log data is produced by the application and how it is being consumed by the Logger
+> There is a disconnection between how the log data is produced by the application and how it is being consumed by the `Logger`
 
 As a historical practice, loggers (and their configuration) are Class-centric, rather than file-centric.
 
-However the human perception is more logical towards expectation around end file contents, rather than bothering about specific classes.
+However the user expectation is focused around end file contents, rather than controlling specific classes.
 
-In practice this misconception causes functional limitations for existing loggers such as:
+In practice this disconnection causes functional limitations for existing loggers such as:
 - Complicated configuration of file naming, log separation and archiving
 - Irrational logger configuration
 
 For example:
-- Logback supports maximum 1 `discriminator` in `SiftingAppender`
-- SiftingAppender has limitations in support of archiving and rolling policies
+- `Logback` supports maximum one `discriminator` in `SiftingAppender`
+- `SiftingAppender` has limitations in support of archiving and rolling policies
 - Complicated configuration of `RoutingAppender` in `Log4j2`
 
 ### The Solution
 
-#### Full support for scripting in logger run-time configuration files
-
-Bobbin is using the configuration as a placeholder for Groovy scripts that define the run-time operation of the logger.
+#### Imperative configuration
 
 Here is how the above `filter` example would have looked like when logger is configured to interpret imperative run-time scripts:
 
 ```yaml
 levels: [warn, error, info]
 ```
+
+#### Scripting
+
+`Bobbin` configuration allows writing `Groovy` scripts that define the run-time operation of the logger.
 
 Each and every aspect of the logger is configurable using Groovy Script:
 - Log levels
@@ -117,7 +119,7 @@ Each and every aspect of the logger is configurable using Groovy Script:
 
 #### Easy and concise configuration
 
-Bobbin **does not need** `Encoders`, `Patterns`, `Filters`, `Discriminators` and many other excessive stuff.
+`Bobbin` **does not need** `Encoders`, `Patterns`, `Filters`, `Discriminators` and similar objects.
 
 It is configured by a very small number of main parameters:
 
