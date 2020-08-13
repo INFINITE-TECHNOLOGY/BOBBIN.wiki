@@ -9,14 +9,34 @@
 
 ## Key Features
 
-### Integration
+### High performance
 
-`Bobbin` fully supports `Slf4j` integration mechanism and can be used in any project with `Slf4j` - just by adding `Bobbin` 
-dependency into the build.
+`Bobbin` compiles its configuration into a Java class during start-up.
 
-`Bobbin` can be used in same environments as any other `Sfl4j` logger (such as `logback`, `log4j2`).
+Therefore there is no need to perform run-time message format syntax evaluation like in other loggers.
 
-### Configuration
+Furthermore, due to its minimalism, `Bobbin` has only few classes and methods, which helps to control and optimize performance.
+
+### Simple configuration
+
+In the most simple scenario `Bobbin` **does not need** any configuration - it is using a pre-defined `zero` configuration.
+
+However the power of `Bobbin` is within `Bobbin.yml` -  a scalable and simple `YAML` configuration file.
+
+`Bobbin.yml` allows to override configuration on a root logger, as well as on individual destinations:
+- Levels
+- Packages
+- Class Names
+- Destinations
+- Message formats
+- File name
+- Optional filter expression
+
+Take a look at the [samples](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki/5-Bobbin.yml-examples).
+
+### Scripting
+
+### Simple configuration
 
 #### Events
 
