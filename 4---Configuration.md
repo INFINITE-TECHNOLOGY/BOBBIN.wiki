@@ -73,7 +73,7 @@ All destinations share a set of standard parameters, configurable by user.
 
 ##### ConsoleDestinationConfig
 
-This destination sends output to console - STD IN. (STD ERR is not used at the moment).
+This destination sends output to console - STD OUT. (STD ERR is not used at the moment).
 
 It does not have any additional configuration.
 
