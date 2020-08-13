@@ -2,7 +2,7 @@
   * [Foreword](#foreword)
   * [Problems](#problems)
     + [Declarative programming in Logger configuration](#declarative-programming-in-logger-configuration)
-    + [Complicated and verbose configuration](#complicated-and-verbose-configuration)
+    + [Complicated and large configuration](#complicated-and-large-configuration)
     + [Log files per Log Level](#log-files-per-log-level)
     + [Class name filtering on Root logger](#class-name-filtering-on-root-logger)
   * [The Solution](#the-solution)
@@ -60,7 +60,7 @@ This is a typical example of declarative XML programming.
 
 And there is no scripting support for message text formatting (encoder pattern).
 
-#### Complicated and verbose configuration
+#### Complicated and large configuration
 
 Let's take examples of `Logback` and `Log4j2`.
 
@@ -138,11 +138,12 @@ Very rational, right?  *Simplicity is the ultimate sophistication.*
 
 #### Log files per Log Level
 
-No need for `SiftingAppenders` anymore.
-Just put `${level}` into the file name mask parameter of Bobbin configuration.
+No need for `SiftingAppenders` anymore. `Bobbin` makes it simple to segregate multiple log files based on any criteria.
+
+Just put `${level}` into the file name mask parameter of `Bobbin` configuration.
 
 #### Thread-friendly
 
-`Bobbin` is thread-friendly by design. It uses minimal number of synchronized statements providing a simple yet complete concurrency model.
+`Bobbin` is thread-friendly by design. It uses minimal number of synchronized statements providing a simple concurrency model.
 
-Each `Bobbin` instance maintains separate sets of file descriptors per thread (using ThreadLocal), thus achieving thread safety of data written into the log files.
+`Bobbin` maintains separate sets of files per thread (using ThreadLocal), achieving thread safety of data written into the log files.
