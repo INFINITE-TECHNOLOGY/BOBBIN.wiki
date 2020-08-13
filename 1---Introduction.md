@@ -112,13 +112,12 @@ levels: [warn, error, info]
 
 #### Scripting
 
-`Bobbin` configuration allows writing `Groovy` scripts that define the run-time operation of the logger.
+`Bobbin` configuration allows writing script expressions defining run-time behavior of the logger:
 
-Each and every aspect of the logger is configurable using Groovy Script:
-- Log levels
-- Class Names
-- Message Formats
-- File Names
+- Message formats
+- File names
+- Filters
+- Date and time formats
 
 #### Simple and short configuration
 
