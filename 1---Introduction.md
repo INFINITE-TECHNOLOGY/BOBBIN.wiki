@@ -117,32 +117,30 @@ Each and every aspect of the logger is configurable using Groovy Script:
 - Message Formats
 - File Names
 
-#### Easy and concise configuration
+#### Simple and short configuration
 
 `Bobbin` **does not need** `Encoders`, `Patterns`, `Filters`, `Discriminators` and similar objects.
 
-It is configured by a very small number of main parameters:
+It is configured by very few main parameters:
 
 1) Levels
 2) Packages
 3) Class Names
 4) Destinations
-5) Message format
+5) Message formats
+6) File name
+7) Optional filter expression
 
-There are also very few supplementary parameters:
+Very rational, right? 
 
-1) File name
-2) Supplementary message formats (such as message with throwable)
-3) Optional filter expression
-
-Very logical, right? *Simplicity is the ultimate sophistication.*
+> *Simplicity is the ultimate sophistication.*
 
 #### Log files per Log Level
 
 Just put `${level}` into the file name mask parameter of Bobbin configuration.
 
-#### By it's nature, Bobbin Logger is thread-friendly.
+#### By design, Bobbin Logger is thread-friendly
 
-Bobbin uses minimal number of synchronized statements providing a simple yet complete concurrency model.
+`Bobbin` uses minimal number of synchronized statements providing a simple yet complete concurrency model.
 
-Each Bobbin instance maintains separate sets of file descriptors per thread (using ThreadLocal), thus achieving thread safety of data written into the log files.
+Each `Bobbin` instance maintains separate sets of file descriptors per thread (using ThreadLocal), thus achieving thread safety of data written into the log files.
