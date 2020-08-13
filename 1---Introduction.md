@@ -43,8 +43,7 @@ Existing logging solutions provide only partial support for scripting in configu
 We end up doing declarative programming in logger configuration (`XML`, `JSON`, `YAML`, programmatic configuration) rather 
 than configuring logger to dynamically interpret configuration values during run-time using imperative scripting.
 
-Let's consider the example of `Logback` filter configuration to log only `INFO` messages:
-([Stackoverflow thread](https://stackoverflow.com/questions/19689223/logback-how-to-log-only-errors-to-file/53503120#53503120)
+Let's consider the example of `Logback` filter configuration to log only `INFO` messages ([See on Stackoverflow](https://stackoverflow.com/questions/19689223/logback-how-to-log-only-errors-to-file/53503120#53503120)):
 
 ```xml
 <filter class="ch.qos.logback.classic.filter.LevelFilter">
