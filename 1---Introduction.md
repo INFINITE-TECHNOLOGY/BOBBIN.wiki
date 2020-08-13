@@ -40,10 +40,10 @@ lightweight yet functionally saturated Logger with advanced features such as scr
 
 Existing logging solutions provide only partial support for scripting in configuration.
 
-We end up doing declarative programming in logger configuration (XML, JSON, YAML, programmatic configuration) rather 
+We end up doing declarative programming in logger configuration (`XML`, `JSON`, `YAML`, programmatic configuration) rather 
 than configuring logger to dynamically interpret configuration values during run-time using imperative scripting.
 
-Let's consider the example of Logback filter configuration to log only INFO messages:
+Let's consider the example of `Logback` filter configuration to log only `INFO` messages:
 
 ```xml
 <filter class="ch.qos.logback.classic.filter.LevelFilter">
@@ -55,22 +55,22 @@ Let's consider the example of Logback filter configuration to log only INFO mess
 
 This is a typical example of declarative XML programming.
 
-> Note: Logback supports Groovy Script filter - but it is applicable only on specific appender configuration, not on  Logger configuration.
+> `Logback` supports `Groovy` Script Filter - but it is applicable only on specific appender configuration, not on  `Logger` configuration.
 
-And there is no support for Groovy message text formatting (encoder pattern).
+And there is no scripting support for message text formatting (encoder pattern).
 
 #### Complicated and verbose configuration
 
-Let's take examples of Logback and Log4j2.
+Let's take examples of `Logback` and `Log4j2`.
 
-It is impossible to configure log level on the appender level.
+It is impossible to change log level on the individual `Appender` configuration.
 
-- Appenders are defined separately from Loggers and Loggers reference the appender using `AppenderRef`.
-- Only Loggers accept Level and Class Name configuration
+- `Appenders` are defined separately from `Loggers` and `Loggers` reference the appender using `AppenderRef`.
+- Only `Loggers` contain `Level` and `Logger Name` configuration
 
 Let's say we would like to exclude `debug` of class `Foo` from a specific log file, without affecting other log files and classes.
 
-In Logback this is solved using Groovy Script Filter on Appender, but when we have many appenders - configuration is duplicated and its size grows quickly.
+In `Logback` this is solved using `Groovy` Script Filter on `Appender`, but when we have many appenders - configuration is duplicated and its size grows quickly.
 
 #### Log files per Log Level
 
