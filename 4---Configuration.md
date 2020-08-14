@@ -38,7 +38,7 @@ In practice this helps to redefine specific `Root Logger` configuration on each 
 
 <img src="https://raw.githubusercontent.com/INFINITE-TECHNOLOGY/BOBBIN/master/images/BobbinConfig.png" width="700"/>
 
-##### Settings
+##### Common Settings
 
 |  **Parameter** | **Root logger** | **Destinations** | **Script support** | **Description** | **YAML data type** | **Sample value (`Bobbin.yml`)** | **Default value (`BobbinConfig` class)** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
