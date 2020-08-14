@@ -20,6 +20,8 @@ Please do not try to interpret `Bobbin` configuration within the traditional con
 
 #### Bobbin.yml
 
+[Jump straight to examples](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki/5-Bobbin.yml-examples)
+
 `Bobbin.yml` should be located in `application working directory`.
 
 `Bobbin.yml` is de-serialized using `Jackson Databind` into [BobbinConfiguration](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/BobbinConfig.groovy) class.
