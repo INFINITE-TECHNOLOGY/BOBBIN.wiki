@@ -138,11 +138,82 @@ It allows to efficiently split the log files using minimal configuration using t
 
 #### Scripting
 
+`Bobbin` provides extensive scripting capabilities sufficient to effectively handle most of the scenarios.
 
+Scripts are written in a form of `Java` or `Groovy` expressions and are compiled into a class during application start.
+
+There is no run-time interpreting done, which improves the performance.
+
+Each script is executed with its specific `binding` providing relevant data.
+
+##### Default binding
+
+In addition to JRE runtime context, `Bobbin` default `binding` that is accessible in all scripts:
+
+- `MDC`
+- `String threadName`
+- `String threadGroupName`
+- `String dateTime`
+
+##### filter binding
+
+- `String level`,
+- `String className`
+- `MDC MDC`
+- `String threadName`
+- `String threadGroupName`
+- `String dateTime`
+
+##### format binding
+
+- `String level`
+- `String className`
+- `String date`
+- `String message`
+
+##### formatMessage binding
+
+- `String level`
+- `String className`
+- `String date`
+- `String message`
+
+##### formatArg binding
+
+- `String level`
+- `String className`
+- `String date`
+- `String message`
+- `Object arg`
+
+##### formatArgs binding
+
+- `String level`
+- `String className`
+- `String date`
+- `String message`
+- `Object[] args` 
+
+##### formatArg1Arg2 binding
+
+- `String level`
+- `String className`
+- `String date`
+- `String message`
+- `Object arg1`
+- `Object arg2`
+
+##### formatThrowable binding
+
+- `String level`
+- `String className`
+- `String date`
+- `String message`
+- `Throwable throwable`
 
 #### Zero conf
 
 When there is no `Bobbin.yml` defined, `Bobbin` will automatically use its default configuration suitable for many scenarios:
 
-- `info`, `warn`, `error` are output to Console
-- `error` is additionally output to `./error.log`
+- `info`, `warn`, `error` are sent to Console (only Exception message is saved; call stack is not printed)
+- `error` level is additionally written to `./error.log` (including Exception call stack)
