@@ -1,10 +1,20 @@
 - [Configuration](#configuration)
   * [Bobbin.yml](#bobbinyml)
-  * [Example config](#example-config)
+    + [Diagram](#diagram)
+    + [Common Settings](#common-settings)
+  * [Example config with comments](#example-config-with-comments)
   * [Destinations](#destinations)
-    + [Common settings](#common-settings)
     + [ConsoleDestinationConfig](#consoledestinationconfig)
     + [FileDestinationConfig](#filedestinationconfig)
+  * [Scripting](#scripting)
+    + [Default binding](#default-binding)
+    + [filter binding](#filter-binding)
+    + [format binding](#format-binding)
+    + [formatMessage binding](#formatmessage-binding)
+    + [formatArg binding](#formatarg-binding)
+    + [formatArgs binding](#formatargs-binding)
+    + [formatArg1Arg2 binding](#formatarg1arg2-binding)
+    + [formatThrowable binding](#formatthrowable-binding)
   * [Zero conf](#zero-conf)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
@@ -217,3 +227,5 @@ When there is no `Bobbin.yml` defined, `Bobbin` will automatically use its defau
 
 - `info`, `warn`, `error` are sent to Console (only Exception message is saved; call stack is not printed)
 - `error` level is additionally written to `./error.log` (including Exception call stack)
+
+[Next: Bobbin.yml examples](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki/5-Bobbin.yml-examples)
