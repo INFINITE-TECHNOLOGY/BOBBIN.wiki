@@ -19,11 +19,39 @@ Please do not try to interpret `Bobbin` configuration within the traditional con
 `Bobbin` configuration is very intuitive and directly reflects on `Bobbin` run-time operation.
 
 #### Bobbin.yml
-This is the one and only configuration file needed for `Bobbin`.
 
-`Bobbin.yml` should be located either in `application working directory`.
+`Bobbin.yml` should be located in `application working directory`.
 
 `Bobbin.yml` is de-serialized using `Jackson Databind` into [BobbinConfiguration](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/BobbinConfig.groovy) class.
+
+As can be seen, it comes with default values:
+
+```groovy
+    String filter = "none"
+    String dateFormat = "yyyy-MM-dd"
+    String dateTimeFormat = "yyyy-MM-dd HH:mm:ss:SSS"
+    String delimiter = "|"
+    String lineBreak = System.lineSeparator()
+    String format = "dateTime + delimiter + level + delimiter + threadName + delimiter + className + delimiter + message"
+    String formatMessage = "%format%"
+    String formatThrowable = "%format% + delimiter + exceptionUtils.stacktrace(throwable)"
+    String formatArg = "%format% + delimiter + arg.toString()"
+    String formatArgs = "%format% + delimiter + args.toString()"
+    String formatArg1Arg2 = "%format% + delimiter + arg1.toString() + delimiter + arg2.toString()"
+```
+
+Therefore each one of these parameters can be redefined in `Bobbin.yml`.
+
+Let's take an example when we want just to change the `line-break` to be always `CRLF`.
+The default value is `System.lineSeparator()` which is platform-dependent.
+
+To redefine it we need to specify new value in `Bobbin.yml`:
+
+```yaml
+lineBreak: "\r\n"
+```
+
+If you have only above line in `Bobbin.yml`, other parameters will keep their default values.
 
 #### Example config
 
@@ -32,11 +60,11 @@ destinations:
   - name: io.infinite.bobbin.config.ConsoleDestinationConfig
     levels: [warn, error, info]
   - name: io.infinite.bobbin.config.FileDestinationConfig
-    packages: [io.infinite, com.google]
+    packages: [io.infinite]
     fileName: ("./LOGS/INFINITE/${className}/${level}/${className}_${level}_${date}.log")
   - name: io.infinite.bobbin.config.FileDestinationConfig
     fileName: ("./LOGS/PACKAGES/${className}/${level}/${className}_${level}_${date}.log")
-    format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '\n'
+    format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message
 ```
 
 #### Destinations
