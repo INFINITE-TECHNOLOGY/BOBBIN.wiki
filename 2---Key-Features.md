@@ -23,7 +23,7 @@ In the most simple scenario `Bobbin` **does not need** any configuration - using
 
 However the power of `Bobbin` is within `Bobbin.yml` -  a scalable and simple `YAML` configuration file.
 
-`Bobbin.yml` allows to override configuration on a root logger, as well as on individual destinations:
+`Bobbin.yml` allows to redefine configuration on a root logger, as well as on individual destinations:
 - Levels
 - Packages
 - Class Names
