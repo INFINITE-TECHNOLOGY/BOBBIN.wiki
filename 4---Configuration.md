@@ -26,19 +26,25 @@ Please do not try to interpret `Bobbin` configuration within the traditional con
 
 As can be seen, it comes with default values:
 
-```groovy
-    String filter = "none"
-    String dateFormat = "yyyy-MM-dd"
-    String dateTimeFormat = "yyyy-MM-dd HH:mm:ss:SSS"
-    String delimiter = "|"
-    String lineBreak = System.lineSeparator()
-    String format = "dateTime + delimiter + level + delimiter + threadName + delimiter + className + delimiter + message"
-    String formatMessage = "%format%"
-    String formatThrowable = "%format% + delimiter + exceptionUtils.stacktrace(throwable)"
-    String formatArg = "%format% + delimiter + arg.toString()"
-    String formatArgs = "%format% + delimiter + args.toString()"
-    String formatArg1Arg2 = "%format% + delimiter + arg1.toString() + delimiter + arg2.toString()"
-```
+|  **Parameter** | **Root logger** | **Destinations** | **Script support** | **Description** | **YAML data type** | **Sample value (`Bobbin.yml`)** | **Default value (`BobbinConfig` class)** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  **destinations** | ✅ | ❌ | ❌ | List of `destinations`.<br/>Each `destination` can override `Root Logger` parameters. | List<Destination> |  |  |
+|  **name** | ❌ | ✅ | ❌ | Full class name of `Destination` configuration holder<br/>(e.g.`io.infinite.bobbin.config.ConsoleDestinationConfig`, <br/>`io.infinite.bobbin.config.FileDestinationConfig`).<br/>Identifies actual destination class implementation. | String | `io.infinite.bobbin.config.ConsoleDestinationConfig` | `null` |
+|  **levels** | ✅ | ✅ | ❌ | Allowed levels (`trace`, `debug`, `warning`, `error`, `info`).<br/>Destinations can narrow down root levels (but can't exceed it).<br/>`null` means `all`, empty array means `none`. | List<String> | `[warn, error, info]` | `null` (means "all") |
+|  **packages** | ✅ | ✅ | ❌ | Allowed packages - by prefix (`io.`, `com.google.`, `org.spring.abcd.foo.`).<br/>Destinations can narrow down root packages (but can't exceed it).<br/>`null` means `all`, empty array means `none`. | List<String> | `[conf.plugins.output, [conf.plugins.input]` | `null` (means "all") |
+|  **classes** | ✅ | ✅ | ❌ | Allowed classes - by full name.<br/>Destinations can narrow down root classes (but can't exceed it).<br/>`null` means `all`, empty array means `none`. | List<String> | `[io.infinite.bobbin.Test02, io.infinite.bobbin.Test03]` | `null` (means "all") |
+|  **filter** | ✅ | ✅ | ✅ | `Boolean`  expression.<br/>Optional filter - `true` means the message is filtered-out (excluded) from log.<br/> | String | `"className.contains('io.infinite')"` | `"false"` |
+|  **dateFormat** | ✅ | ✅ | ❌ | `FastDateFormat` syntax to format `date` placeholder in logs. | String | `"yyyyMMdd"` | `"yyyy-MM-dd"` |
+|  **dateTimeFormat** | ✅ | ✅ | ❌ | `FastDateFormat` syntax to format `dateTime` placeholder in logs. | String | `"yyyy-MM-dd'T'HH:mm:ss:SSSZ"` | `"yyyy-MM-dd HH:mm:ss:SSS"` |
+|  **delimiter** | ✅ | ✅ | ❌ | Field separator. | String | `","` | `pipe` character |
+|  **lineBreak** | ✅ | ✅ | ❌ | Line separator. | String | `"\r\n"` | as per `System.lineSeparator()` |
+|  **format** | ✅ | ✅ | ❌ | `%format%` placeholder inheritable in `format<...>` parameters below. | String | `"dateTime + delimiter + level + delimiter + className + delimiter + message"` | `"dateTime + delimiter + level + delimiter + threadName + delimiter + className + delimiter + message"` |
+|  **formatMessage** | ✅ | ✅ | ✅ | `String` expression - format of `Slf4j` `log(message)`.<br/>Can inherit from `format` parameter as `%format%` placeholder. | String |  | `"%format%"` |
+|  **formatThrowable** | ✅ | ✅ | ✅ | `String` expression - format of `Slf4j` `log(message, throwable)`. <br/>Can inherit from `format` parameter as `%format%` placeholder. | String | `"%format% + delimiter + throwable"` | `"%format% + delimiter + exceptionUtils.stacktrace(throwable)"` |
+|  **formatArg** | ✅ | ✅ | ✅ | `String` expression - format of `Slf4j` `log(message, arg)`. <br/>Can inherit from `format` parameter as `%format%` placeholder. | String |  | `"%format% + delimiter + arg.toString()"` |
+|  **formatArgs** | ✅ | ✅ | ✅ | `String` expression - format of `Slf4j` `log(message, args...)`. <br/>Can inherit from `format` parameter as `%format%` placeholder. | String |  | `"%format% + delimiter + args.toString()"` |
+|  **formatArg1Arg2** | ✅ | ✅ | ✅ | `String` expression - format of `Slf4j` `log(message, arg1, arg2)`. <br/>Can inherit from `format` parameter as `%format%` placeholder. | String |  | `"%format% + delimiter + arg1.toString() + delimiter + arg2.toString()"` |
+|  **fileName** | ❌ | 〰 | ✅ | File name mask in a form of a `String` expression.<br/>Recalculated for each log message (each line). <br/>Supported only for `FileDestinationConfig`. | String | `("./LOGS/THREADS/${threadGroupName}/${threadName}_${date}.log")` | `null` |
 
 Therefore each one of these parameters can be redefined in `Bobbin.yml`.
 
