@@ -38,6 +38,8 @@ In practice this helps to redefine specific `Root Logger` configuration on each 
 
 <img src="https://raw.githubusercontent.com/INFINITE-TECHNOLOGY/BOBBIN/master/images/BobbinConfig.png" width="700"/>
 
+##### Settings
+
 |  **Parameter** | **Root logger** | **Destinations** | **Script support** | **Description** | **YAML data type** | **Sample value (`Bobbin.yml`)** | **Default value (`BobbinConfig` class)** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  **destinations** | ✅ | ❌ | ❌ | List of `destinations`.<br/>Each `destination` can override `Root Logger` parameters. | List<Destination> |  |  |
@@ -58,7 +60,9 @@ In practice this helps to redefine specific `Root Logger` configuration on each 
 |  **formatArg1Arg2** | ✅ | ✅ | ✅ | `String` expression - format of `Slf4j` `log(message, arg1, arg2)`. <br/>Can inherit from `format` parameter as `%format%` placeholder. | String |  | `"%format% + delimiter + arg1.toString() + delimiter + arg2.toString()"` |
 |  **fileName** | ❌ | 〰 | ✅ | File name mask in a form of a `String` expression.<br/>Recalculated for each log message (each line). <br/>Supported only for `FileDestinationConfig`. | String | `("./LOGS/THREADS/${threadGroupName}/${threadName}_${date}.log")` | `null` |
 
-Therefore each one of these parameters can be redefined in `Bobbin.yml`.
+As can be seen, most of the settings have **default** values. This means you don't need to specify them in `Bobbin.yml` unless you need to redefine their values.
+
+`Root Logger` redefines the **default** values, and its `Destination` redefine either `Root Logger` settings (if present) or **default** values directly.
 
 Let's take an example when we want just to change the `line-break` to be always `CRLF`.
 The default value is `System.lineSeparator()` which is platform-dependent.
@@ -71,14 +75,16 @@ lineBreak: "\r\n"
 
 If you have only above line in `Bobbin.yml`, other parameters will keep their default values.
 
-#### Example config
+#### Example config with comments
 
-```yaml
-destinations:
+```
+dateFormat: yyyyMMdd <--- Root Logger setting redefines default value
+destinations: <--- Root Logger Destinations
   - name: io.infinite.bobbin.config.ConsoleDestinationConfig
     levels: [warn, error, info]
   - name: io.infinite.bobbin.config.FileDestinationConfig
     packages: [io.infinite]
+    dateFormat: yyyyMMdd <--- Root Logger setting is redefined on this specific Destination
     fileName: ("./LOGS/INFINITE/${className}/${level}/${className}_${level}_${date}.log")
   - name: io.infinite.bobbin.config.FileDestinationConfig
     fileName: ("./LOGS/PACKAGES/${className}/${level}/${className}_${level}_${date}.log")
