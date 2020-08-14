@@ -11,10 +11,10 @@
 
 ### Configuration
 
-`Bobbin` is configured using only 1 file: `Bobbin.yml`
+`Bobbin` is configured using only one file: `Bobbin.yml`
 
 > ❗ Bobbin configuration is conceptually different from other Logging Frameworks.
-Please do not try to interpret `Bobbin` configuration within the legacy context. Let's start with a fresh thinking.
+Please do not try to interpret `Bobbin` configuration within the traditional context. Let's start with a fresh thinking.
 
 `Bobbin` configuration is very intuitive and directly reflects on `Bobbin` run-time operation.
 
