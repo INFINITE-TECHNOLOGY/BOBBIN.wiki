@@ -24,15 +24,19 @@ Please do not try to interpret `Bobbin` configuration within the traditional con
 
 `Bobbin.yml` should be located in `application working directory`.
 
-`Bobbin.yml` is de-serialized using `Jackson Databind` into [BobbinConfiguration](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/BobbinConfig.groovy) class.
+`Bobbin.yml` is de-serialized using `Jackson Databind` into [BobbinConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/BobbinConfig.groovy) class, which represents the `Root Logger`.
+
+`Root Logger` contains a list of `Destinations` which identify to where the logs are actually saved.
+
+Each `Destination` is deserialized into [AbstractDestinationConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractDestinationConfig.groovy) - or more precisely into its subtypes identified using `name` field.
+
+Both `BobbinConfig` and `AbstractDestinationConfig` extend [AbstractBobbinConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractBobbinConfig.groovy) class, which means they share same configuration.
+
+In practice this helps to redefine specific `Root Logger` configuration on each specific `Destination`.
 
 ##### Diagram
 
 <img src="https://raw.githubusercontent.com/INFINITE-TECHNOLOGY/BOBBIN/master/images/BobbinConfig.png" width="700"/>
-
-As can be seen, it comes with default values:
-
-
 
 |  **Parameter** | **Root logger** | **Destinations** | **Script support** | **Description** | **YAML data type** | **Sample value (`Bobbin.yml`)** | **Default value (`BobbinConfig` class)** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
