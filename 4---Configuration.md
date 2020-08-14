@@ -110,20 +110,7 @@ destinations:
 ...
 ```
 
-##### Common settings
-
-All destinations share a set of standard parameters, configurable by user.
-- **`levels`** - `String` list of enabled logging level names. Empty list means *all enabled*; Use `[none]` to disable all.
-- **`packages`** - `String` list of enabled package names. Empty list means *all enabled*; Use `[none]` to disable all. Packages with their names starting with values from this list are enabled.
-- **`classes`** - `String` list of enabled class names. Empty list means *all enabled*; Use `[none]` to disable all.
-- **`filter`** - `Boolean` `Groovy` expression. Optional filter - `True` means the message is filtered-out (excluded) from log.
-- **`dateFormat`** - `String` parameter - default value `yyyy-MM-dd`
-- **`dateTimeFormat`** - `String` parameter - default value `yyyy-MM-dd HH:mm:ss:SSS`
-- **`format`** - `String` `Groovy` expression - format of `Slf4j` `log(message)` - default value `dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message + '\n'`
-- **`formatThrowable`** - `String` `Groovy` expression - format of `Slf4j` `log(message, throwable)`
-- **`formatArg`** - `String` `Groovy` expression - format of `Slf4j` `log(message, arg)`
-- **`formatArgs`** - `String` `Groovy` expression - format of `Slf4j` `log(message, args...)`
-- **`formatArg1Arg2`** - `String` `Groovy` expression - format of `Slf4j` `log(message, arg1, arg2)`
+> Refer to Common Settings above to see configuration supported by `Destinations`.
 
 ##### ConsoleDestinationConfig
 
@@ -139,7 +126,7 @@ It has additional setting: `fileName`.
 
 `fileName` is a file name mask in a form of a `Groovy` expression, recalculated for each log message (each line).
 
-It allows to efficiently split the log files using minimal configuration using built-in substitutes:
+It allows to efficiently split the log files using minimal configuration using the following `Binding`:
 
 - `level`
 - `className`
@@ -149,11 +136,13 @@ It allows to efficiently split the log files using minimal configuration using b
 - `threadGroup`
 - `MDC` variables
 
+#### Scripting
+
+
+
 #### Zero conf
 
-That being said, `Bobbin` allows you to get up and running quickly by providing a default configuration, suitable for many scenarios:
+When there is no `Bobbin.yml` defined, `Bobbin` will automatically use its default configuration suitable for many scenarios:
 
 - `info`, `warn`, `error` are output to Console
 - `error` is additionally output to `./error.log`
-
-So ultimately you don't even need to configure anything to use `Bobbin`.
