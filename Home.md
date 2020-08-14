@@ -1,4 +1,4 @@
-- [Infinite Technology ∞ Bobbin](#infinite-technology---bobbin)
+- [Bobbin](#bobbin)
   * [Purpose](#purpose)
   * [In short](#in-short)
 
