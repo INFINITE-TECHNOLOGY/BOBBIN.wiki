@@ -16,11 +16,13 @@
 > ❗ Bobbin configuration is conceptually different from other Logging Frameworks.
 Please do not try to interpret `Bobbin` configuration within the traditional context. Let's start with a fresh thinking.
 
-`Bobbin` configuration is very intuitive and directly reflects on `Bobbin` run-time operation.
+While the documentation is quite lengthy, `Bobbin` configuration is very intuitive - and is simple in practice.
+
+We recommend that you [jump straight to examples](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki/5-Bobbin.yml-examples) - it will help to visualize the concepts and quickly grab the overall idea.
+
+Below information is used primarily as a reference data.
 
 #### Bobbin.yml
-
-[Jump straight to examples](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki/5-Bobbin.yml-examples)
 
 `Bobbin.yml` should be located in `application working directory`.
 
