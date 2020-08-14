@@ -28,6 +28,8 @@ Please do not try to interpret `Bobbin` configuration within the traditional con
 
 As can be seen, it comes with default values:
 
+https://app.lucidchart.com/documents/view/fea2972a-40e3-4de6-ac6b-687584832ff7
+
 |  **Parameter** | **Root logger** | **Destinations** | **Script support** | **Description** | **YAML data type** | **Sample value (`Bobbin.yml`)** | **Default value (`BobbinConfig` class)** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  **destinations** | ✅ | ❌ | ❌ | List of `destinations`.<br/>Each `destination` can override `Root Logger` parameters. | List<Destination> |  |  |
