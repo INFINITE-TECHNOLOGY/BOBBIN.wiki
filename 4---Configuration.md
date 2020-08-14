@@ -26,9 +26,13 @@ Please do not try to interpret `Bobbin` configuration within the traditional con
 
 `Bobbin.yml` is de-serialized using `Jackson Databind` into [BobbinConfiguration](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/BobbinConfig.groovy) class.
 
+##### Diagram
+
+<img src="https://raw.githubusercontent.com/INFINITE-TECHNOLOGY/BOBBIN/master/images/BobbinConfig.png" width="700"/>
+
 As can be seen, it comes with default values:
 
-https://app.lucidchart.com/documents/view/fea2972a-40e3-4de6-ac6b-687584832ff7
+
 
 |  **Parameter** | **Root logger** | **Destinations** | **Script support** | **Description** | **YAML data type** | **Sample value (`Bobbin.yml`)** | **Default value (`BobbinConfig` class)** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
