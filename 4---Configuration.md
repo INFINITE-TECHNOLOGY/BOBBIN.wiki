@@ -158,7 +158,7 @@ Each script is executed with its specific `binding` providing relevant data.
 
 ##### Default binding
 
-In addition to JRE runtime context, `Bobbin` default `binding` that is accessible in all scripts:
+In addition to static runtime context, `Bobbin` provides default `binding` that is accessible in all scripts:
 
 - `MDC`
 - `String threadName`
