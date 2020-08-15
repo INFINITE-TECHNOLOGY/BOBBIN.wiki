@@ -102,3 +102,5 @@ destinations:
     packages: [conf.plugins.input]
     fileName: ("./LOGS/PLUGINS/INPUT/${className}/${className}_${date}.log")
 ```
+
+[Next: Further Reading](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki/6---Further-reading)
