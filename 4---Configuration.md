@@ -85,17 +85,17 @@ If you have only above line in `Bobbin.yml`, other parameters will keep their de
 #### Example config with comments
 
 
-`dateFormat: yyyyMMdd` <- Root Logger setting redefines default value
-`destinations:` <- Root Logger Destinations
-`  - name: io.infinite.bobbin.config.ConsoleDestinationConfig`
-`    levels: [warn, error, info]`
-`  - name: io.infinite.bobbin.config.FileDestinationConfig`
-`    packages: [io.infinite]`
-`    dateFormat: yyyyMMdd` <- Root Logger setting is redefined on this specific Destination
-`    fileName: ("./LOGS/INFINITE/${className}/${level}/${className}_${level}_${date}.log")`
-`  - name: io.infinite.bobbin.config.FileDestinationConfig`
-`    fileName: ("./LOGS/PACKAGES/${className}/${level}/${className}_${level}_${date}.log")`
-`    format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message`
+dateFormat: yyyyMMdd <--- Root Logger setting redefines default value
+destinations: <--- Root Logger Destinations
+  - name: io.infinite.bobbin.config.ConsoleDestinationConfig
+    levels: [warn, error, info]
+  - name: io.infinite.bobbin.config.FileDestinationConfig
+    packages: [io.infinite]
+    dateFormat: yyyyMMdd <--- Root Logger setting is redefined on this specific Destination
+    fileName: ("./LOGS/INFINITE/${className}/${level}/${className}_${level}_${date}.log")
+  - name: io.infinite.bobbin.config.FileDestinationConfig
+    fileName: ("./LOGS/PACKAGES/${className}/${level}/${className}_${level}_${date}.log")
+    format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message
 
 
 #### Destinations
