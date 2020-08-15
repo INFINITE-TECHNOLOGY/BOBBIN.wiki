@@ -1,6 +1,5 @@
 - [Configuration](#configuration)
   * [Bobbin.yml](#bobbinyml)
-    + [Diagram](#diagram)
     + [Common Settings](#common-settings)
   * [Example config with comments](#example-config-with-comments)
   * [Destinations](#destinations)
@@ -46,10 +45,6 @@ Both `BobbinConfig` and `AbstractDestinationConfig` extend [AbstractBobbinConfig
 
 In practice this helps to redefine `Root Logger` configuration on each specific `Destination`.
 
-##### Diagram
-
-<img src="https://raw.githubusercontent.com/INFINITE-TECHNOLOGY/BOBBIN/master/images/BobbinConfig.png" width="700"/>
-
 ##### Common Settings
 
 |  **Parameter** | **Root logger** | **Destinations** | **Script support** | **Description** | **YAML data type** | **Sample value (`Bobbin.yml`)** | **Default value (`BobbinConfig` class)** |
@@ -89,19 +84,19 @@ If you have only above line in `Bobbin.yml`, other parameters will keep their de
 
 #### Example config with comments
 
-```
-dateFormat: yyyyMMdd <--- Root Logger setting redefines default value
-destinations: <--- Root Logger Destinations
-  - name: io.infinite.bobbin.config.ConsoleDestinationConfig
-    levels: [warn, error, info]
-  - name: io.infinite.bobbin.config.FileDestinationConfig
-    packages: [io.infinite]
-    dateFormat: yyyyMMdd <--- Root Logger setting is redefined on this specific Destination
-    fileName: ("./LOGS/INFINITE/${className}/${level}/${className}_${level}_${date}.log")
-  - name: io.infinite.bobbin.config.FileDestinationConfig
-    fileName: ("./LOGS/PACKAGES/${className}/${level}/${className}_${level}_${date}.log")
-    format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message
-```
+
+`dateFormat: yyyyMMdd` <- Root Logger setting redefines default value
+`destinations:` <- Root Logger Destinations
+`  - name: io.infinite.bobbin.config.ConsoleDestinationConfig`
+`    levels: [warn, error, info]`
+`  - name: io.infinite.bobbin.config.FileDestinationConfig`
+`    packages: [io.infinite]`
+`    dateFormat: yyyyMMdd` <- Root Logger setting is redefined on this specific Destination
+`    fileName: ("./LOGS/INFINITE/${className}/${level}/${className}_${level}_${date}.log")`
+`  - name: io.infinite.bobbin.config.FileDestinationConfig`
+`    fileName: ("./LOGS/PACKAGES/${className}/${level}/${className}_${level}_${date}.log")`
+`    format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message`
+
 
 #### Destinations
 
