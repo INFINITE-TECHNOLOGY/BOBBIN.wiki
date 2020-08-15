@@ -44,7 +44,7 @@ Each `Destination` is deserialized into [AbstractDestinationConfig](https://gith
 
 Both `BobbinConfig` and `AbstractDestinationConfig` extend [AbstractBobbinConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractBobbinConfig.groovy) class, which means they both support same configuration parameters.
 
-In practice this helps to redefine specific `Root Logger` configuration on each specific `Destination`.
+In practice this helps to redefine `Root Logger` configuration on each specific `Destination`.
 
 ##### Diagram
 
