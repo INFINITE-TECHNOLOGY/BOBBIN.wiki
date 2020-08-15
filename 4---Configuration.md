@@ -84,7 +84,7 @@ If you have only above line in `Bobbin.yml`, other parameters will keep their de
 
 #### Example config with comments
 
-
+```yaml
 dateFormat: yyyyMMdd <--- Root Logger setting redefines default value
 destinations: <--- Root Logger Destinations
   - name: io.infinite.bobbin.config.ConsoleDestinationConfig
@@ -96,7 +96,7 @@ destinations: <--- Root Logger Destinations
   - name: io.infinite.bobbin.config.FileDestinationConfig
     fileName: ("./LOGS/PACKAGES/${className}/${level}/${className}_${level}_${date}.log")
     format: dateTime + '|' + level + '|' + threadName + '|' + className + '|' + message
-
+```
 
 #### Destinations
 
