@@ -42,7 +42,7 @@ Below information is used primarily as a reference data.
 
 Each `Destination` is deserialized into [AbstractDestinationConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractDestinationConfig.groovy) - or more precisely into its subtypes identified using `name` field.
 
-Both `BobbinConfig` and `AbstractDestinationConfig` extend [AbstractBobbinConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractBobbinConfig.groovy) class, which means they share same configuration.
+Both `BobbinConfig` and `AbstractDestinationConfig` extend [AbstractBobbinConfig](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/blob/master/src/main/groovy/io/infinite/bobbin/config/AbstractBobbinConfig.groovy) class, which means they both support same configuration parameters.
 
 In practice this helps to redefine specific `Root Logger` configuration on each specific `Destination`.
 
